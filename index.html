@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>SgSL Initiative · Amended Plan</title>
+  <!-- Font & simple reset -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #fbfaf8;
+      color: #1e1e2a;
+      line-height: 1.5;
+      padding: 0 0 2rem 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* header & nav – simple, clean, EqualDreams-inspired */
+    .site-header {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #eae7e2;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(2px);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo a {
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: -0.3px;
+      color: #1e1e2a;
+      text-decoration: none;
+      background: #f0ede8;
+      padding: 0.2rem 1rem 0.2rem 0.8rem;
+      border-radius: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logo a span {
+      background: #1e1e2a;
+      color: white;
+      font-size: 0.75rem;
+      border-radius: 40px;
+      padding: 0.1rem 0.6rem;
+      margin-left: 4px;
+    }
+
+    /* navigation */
+    .nav-menu {
+      display: flex;
+      gap: 1.8rem;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-menu a {
+      color: #2c2c3a;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.2rem 0;
+      transition: 0.15s;
+    }
+    .nav-menu a:hover {
+      border-bottom-color: #b8a99a;
+      color: #000;
+    }
+    .nav-menu .dropbtn {
+      background: none;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      color: #2c2c3a;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: white;
+      min-width: 180px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+      border-radius: 14px;
+      padding: 0.6rem 0;
+      border: 1px solid #ece8e2;
+      top: 28px;
+      left: -10px;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 0.45rem 1.4rem;
+      color: #1e1e2a;
+      text-decoration: none;
+      font-weight: 400;
+      border-bottom: none;
+      font-size: 0.9rem;
+    }
+    .dropdown-content a:hover {
+      background: #f5f1eb;
+      border-radius: 0;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .hamburger span {
+      width: 26px;
+      height: 2.5px;
+      background: #1e1e2a;
+      border-radius: 4px;
+      transition: 0.2s;
+    }
+
+    /* mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      background: white;
+      padding: 1.2rem 1.5rem 1.8rem;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.02);
+      border-top: 1px solid #eae7e2;
+      margin-top: 0.5rem;
+      width: 100%;
+    }
+    .mobile-nav a, .mobile-nav .mobile-dropdown {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #f0ede8;
+      font-weight: 500;
+      color: #1e1e2a;
+      text-decoration: none;
+    }
+    .mobile-nav .mobile-dropdown {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .mobile-nav .mobile-dropdown a {
+      padding-left: 1.2rem;
+      font-weight: 400;
+      border-bottom: none;
+      font-size: 0.9rem;
+    }
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    /* main */
+    .page-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      margin: 2rem 0 0.5rem;
+      color: #1c1c28;
+    }
+    .subhead {
+      color: #4b4b5a;
+      font-weight: 400;
+      font-size: 1.1rem;
+      border-left: 4px solid #cfc4b6;
+      padding-left: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.8rem 1.2rem 1.8rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.02);
+      border: 1px solid #ece8e2;
+      transition: 0.1s;
+    }
+    .card h3 {
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    .card p {
+      color: #4b4b5a;
+      font-size: 0.9rem;
+      margin: 0.5rem 0 0.8rem;
+    }
+    .card a {
+      display: inline-block;
+      background: #f0ede8;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      color: #1e1e2a;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+    .card a:hover {
+      background: #ddd6cd;
+    }
+
+    /* sections */
+    .section-block {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 2rem 2.2rem;
+      margin: 2.5rem 0;
+      border: 1px solid #ece8e2;
+    }
+    .section-block h2 {
+      font-weight: 600;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      letter-spacing: -0.3px;
+    }
+    .section-block table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    .section-block td, .section-block th {
+      border-bottom: 1px solid #eae7e2;
+      padding: 0.75rem 0.4rem;
+      vertical-align: top;
+    }
+    .section-block th {
+      text-align: left;
+      font-weight: 600;
+      color: #2c2c3a;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #ece8e2;
+      padding: 0.9rem 0;
+    }
+    .faq-question {
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+    }
+    .faq-question span {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #8a7e70;
+      transition: 0.2s;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease, padding 0.2s;
+      padding: 0 0.2rem;
+      color: #3d3d4a;
+    }
+    .faq-answer.open {
+      max-height: 400px;
+      padding: 1rem 0.2rem 0.3rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #1e1e2a;
+      color: white;
+      padding: 0.45rem 1.6rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 500;
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #cfc4b6;
+      color: #1e1e2a;
+    }
+    .btn-outline:hover {
+      background: #f5f1eb;
+    }
+
+    .footer {
+      margin-top: 4rem;
+      border-top: 1px solid #eae7e2;
+      padding: 2rem 0 0.5rem;
+      color: #5a5a6a;
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    /* mobile */
+    @media (max-width: 700px) {
+      .nav-menu {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .header-inner {
+        flex-wrap: nowrap;
+      }
+      .page-title {
+        font-size: 1.8rem;
+      }
+      .section-block {
+        padding: 1.5rem 1rem;
+      }
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 480px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <a href="#home">SgSL<span>space</span></a>
+      </div>
+      <nav class="nav-menu" id="desktopNav">
+        <a href="#home">Home</a>
+        <div class="dropdown">
+          <button class="dropbtn">Programmes ▼</button>
+          <div class="dropdown-content">
+            <a href="#term-classes">Term Classes</a>
+            <a href="#standalone">Standalone Beginner</a>
+            <a href="#comparison">Comparison</a>
+          </div>
+        </div>
+        <a href="#faq">FAQ</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#contact" class="btn btn-outline" style="padding:0.2rem 1.2rem;">Register</a>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <!-- mobile nav -->
+    <div class="container" style="padding:0 1.25rem;">
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a>
+        <div class="mobile-dropdown">
+          <span style="font-weight:600;">Programmes</span>
+          <a href="#term-classes">Term Classes</a>
+          <a href="#standalone">Standalone Beginner</a>
+          <a href="#comparison">Comparison</a>
+        </div>
+        <a href="#faq">FAQ</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#contact" style="font-weight:600;">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="home">
+    <h1 class="page-title">Singapore Sign Language</h1>
+    <div class="subhead">Raise awareness · Build allies · Accessible SgSL education</div>
+
+    <!-- quick links -->
+    <div class="card-grid">
+      <div class="card"><h3>📘 Term Classes</h3><p>Structured 10-week levels 1–3. Full SgSLcore access.</p><a href="#term-classes">Explore</a></div>
+      <div class="card"><h3>🌟 Standalone</h3><p>5-session beginner classes, F2F or Zoom.</p><a href="#standalone">Join now</a></div>
+      <div class="card"><h3>📅 Calendar</h3><p>Term dates, weekly schedule, holidays.</p><a href="#calendar">View</a></div>
+      <div class="card"><h3>❓ FAQ</h3><p>Everything about SgSL programmes.</p><a href="#faq">Read</a></div>
+    </div>
+
+    <!-- TERM CLASSES -->
+    <section class="section-block" id="term-classes">
+      <h2>Term Classes (Structured, Progressive)</h2>
+      <p><strong>4 terms/year · 10 lessons + assessment · Certificate of Completion</strong></p>
+      <table>
+        <tr><th>Level</th><th>Sections</th><th>Size</th><th>Price</th><th>Format</th></tr>
+        <tr><td>Level 1</td><td>1A, 1B</td><td>8–10</td><td>$330</td><td>Face-to-face</td></tr>
+        <tr><td>Level 2</td><td>2A, 2B</td><td>8–10</td><td>$330</td><td>Face-to-face</td></tr>
+        <tr><td>Level 3</td><td>3A, 3B</td><td>8–10</td><td>$330</td><td>Face-to-face</td></tr>
+      </table>
+      <p style="margin-top:0.8rem;">✅ Full SgSLcore access · compiled notes · no homework · distinctions for high performers. Grade A → advance to next level.</p>
+    </section>
+
+    <!-- STANDALONE -->
+    <section class="section-block" id="standalone">
+      <h2>Standalone Beginner Classes</h2>
+      <p><strong>5 sessions · flexible start · separate from term pathway</strong> (does not grant entry to Level 2)</p>
+      <table>
+        <tr><th>Type</th><th>Sessions</th><th>Size</th><th>Price</th><th>Format</th></tr>
+        <tr><td>Face-to-Face</td><td>5</td><td>8–10</td><td>$250</td><td>F2F</td></tr>
+        <tr><td>Zoom</td><td>5</td><td>6–9</td><td>$250</td><td>Online</td></tr>
+      </table>
+      <p style="margin-top:0.8rem;">📄 Certificate of Attendance · limited notes (class videos only) · no SgSLcore access.</p>
+    </section>
+
+    <!-- COMPARISON -->
+    <section class="section-block" id="comparison">
+      <h2>Comparison</h2>
+      <table>
+        <tr><th>Feature</th><th>Term Classes</th><th>Standalone Classes</th></tr>
+        <tr><td>Structure</td><td>Progressive, 10 lessons + assessment</td><td>Short, 5 sessions</td></tr>
+        <tr><td>Certificate</td><td>Completion + distinction tiers</td><td>Attendance only</td></tr>
+        <tr><td>Resources</td><td>Full SgSLcore access</td><td>Limited (class videos only)</td></tr>
+        <tr><td>Pathway</td><td>Leads to next level</td><td>No pathway to terms</td></tr>
+      </table>
+    </section>
+
+    <!-- CALENDAR preview -->
+    <section class="section-block" id="calendar">
+      <h2>2027 Course Calendar</h2>
+      <p><strong>Term 1:</strong> 4 Jan – 21 Mar · <strong>Term 2:</strong> 5 Apr – 20 Jun · <strong>Term 3:</strong> 5 Jul – 19 Sep · <strong>Term 4:</strong> 4 Oct – 19 Dec</p>
+      <p style="font-size:0.9rem; background:#f5f2ed; padding:0.5rem 1rem; border-radius:40px;">Evening F2F: Mon–Thu 7:30pm · Zoom: Fri 7:30pm & Sat 10am · Daytime reserve for private/corporate.</p>
+      <p><span style="background:#eae7e2; padding:0.2rem 1rem; border-radius:20px;">Public holidays: Saturday Zoom affected (5 in 2027) — makeup policy pending.</span></p>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section-block" id="faq" style="margin-top:2rem;">
+      <h2>Frequently Asked Questions</h2>
+      <div style="margin-top:1.2rem;">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">What is the difference between Term and Standalone classes? <span>+</span></div>
+          <div class="faq-answer">Term classes are progressive (10 lessons + assessment) with full SgSLcore access and lead to higher levels. Standalone classes are 5-session beginner courses with limited resources and no pathway to Level 2. Both offer certificates (Completion vs Attendance).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">Do I need prior knowledge for Standalone? <span>+</span></div>
+          <div class="faq-answer">No, standalone is designed for absolute beginners. Term Level 1A also welcomes beginners but follows a structured syllabus.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">What resources do I get? <span>+</span></div>
+          <div class="faq-answer">Term students get full access to SgSLcore (all sign videos) + compiled notes. Standalone students receive notes with videos of signs taught in class only.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">Is there homework? <span>+</span></div>
+          <div class="faq-answer">No homework for both Term and Standalone (new policy).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">Can I switch from Standalone to Term Level 2? <span>+</span></div>
+          <div class="faq-answer">No. Standalone does not grant entry into Level 2. You must complete Term Level 1A & 1B with Grade A to advance.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFAQ(this)">How do I register? <span>+</span></div>
+          <div class="faq-answer">Registration opens before each term. Visit our website or contact us via Telegram. Payment via PayNow Corporate or Stripe.</div>
+        </div>
+      </div>
+    </section>
+
+    <div style="margin:2rem 0; display:flex; gap:1rem; flex-wrap:wrap;">
+      <a href="#" class="btn">View full schedule</a>
+      <a href="#" class="btn btn-outline">Contact us</a>
+    </div>
+
+    <footer class="footer">
+      <div><strong>SgSL Initiative</strong> · amended plan 2026 · launch Jan 2027</div>
+      <div>Owned & taught by Deaf community · <a href="#" style="color:#4b4b5a;">Privacy</a></div>
+    </footer>
+  </main>
+
+  <script>
+    // hamburger toggle
+    const hamburger = document.getElementById('hamburgerBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    hamburger.addEventListener('click', function(e) {
+      e.stopPropagation();
+      mobileNav.classList.toggle('open');
+    });
+
+    // close mobile on link click
+    document.querySelectorAll('#mobileNav a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+      });
+    });
+
+    // FAQ toggle with expansion
+    function toggleFAQ(el) {
+      const answer = el.nextElementSibling;
+      const span = el.querySelector('span');
+      if (answer.classList.contains('open')) {
+        answer.classList.remove('open');
+        span.textContent = '+';
+      } else {
+        // close any other open
+        document.querySelectorAll('.faq-answer.open').forEach(a => {
+          a.classList.remove('open');
+          a.previousElementSibling.querySelector('span').textContent = '+';
+        });
+        answer.classList.add('open');
+        span.textContent = '−';
+      }
+    }
+
+    // for smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
